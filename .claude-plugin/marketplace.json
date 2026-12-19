@@ -1,0 +1,17 @@
+{
+  "name": "behold",
+  "owner": {
+    "name": "Behold Labs LLC",
+    "url": "https://behold.parts"
+  },
+  "metadata": {
+    "description": "Design, check and version parametric 3D parts and assemblies in Behold, and get the files to print them."
+  },
+  "plugins": [
+    {
+      "name": "behold",
+      "source": "./",
+      "description": "Design, check and version parametric 3D parts and assemblies in Behold, and get the files to print them."
+    }
+  ]
+}

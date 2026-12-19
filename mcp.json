@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "behold": {
+      "type": "streamable-http",
+      "url": "https://app.behold.parts/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.behold.parts/authorize",
+            "tokenUrl": "https://app.behold.parts/token",
+            "registrationUrl": "https://app.behold.parts/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

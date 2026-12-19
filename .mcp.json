@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "behold": {
+      "type": "http",
+      "url": "https://app.behold.parts/mcp"
+    }
+  }
+}

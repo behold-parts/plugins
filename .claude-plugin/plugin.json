@@ -1,0 +1,24 @@
+{
+  "name": "behold",
+  "displayName": "Behold",
+  "version": "0.1.1",
+  "description": "Design, check and version parametric 3D parts and assemblies in Behold, and get the files to print them.",
+  "author": {
+    "name": "Behold Labs LLC",
+    "url": "https://behold.parts"
+  },
+  "homepage": "https://behold.parts",
+  "license": "Apache-2.0",
+  "keywords": [
+    "cad",
+    "3d-printing",
+    "parametric",
+    "mechanical-design",
+    "b-rep"
+  ],
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://behold.parts/docs",
+  "supportUrl": "https://behold.parts/support",
+  "privacyPolicyUrl": "https://behold.parts/privacy",
+  "termsOfServiceUrl": "https://behold.parts/terms"
+}

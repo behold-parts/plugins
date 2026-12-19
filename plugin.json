@@ -1,0 +1,109 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "behold",
+  "version": "0.1.1",
+  "description": "Design, check and version parametric 3D parts and assemblies in Behold, and get the files to print them.",
+  "author": {
+    "name": "Behold Labs LLC",
+    "url": "https://behold.parts"
+  },
+  "homepage": "https://behold.parts",
+  "license": "Apache-2.0",
+  "keywords": [
+    "cad",
+    "3d-printing",
+    "parametric",
+    "mechanical-design",
+    "b-rep"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Behold",
+        "shortDescription": "Parametric CAD by conversation",
+        "longDescription": "Behold is parametric CAD that an agent can drive. Describe what you want to make, and the agent writes it as code, builds it on Behold's own B-rep geometry kernel, checks it for printing and reviews it from six views before showing you.\n\nQuick questions (\"does this print without supports?\") get a quick test that answers from a real build and check, without cluttering your projects. Real designs become projects with a title, versions you can compare and restore, and comments you leave on faces in the Behold app that the agent turns into changes. Assemblies place printed and bought parts with joints and fits, and are checked for interference and clearance. A part build returns short-lived links to its 3MF and STL files, and to STEP when the geometry is certified, which your agent can pass to you; an assembly build can return a 3MF. In the app you see the 3D model and its images, and can download a project as a .zip.\n\nThe plugin connects to the Behold server and adds five skills: choosing the right project, the review loop that ends every change, version control, assemblies, and asking and measuring (one question at a time with pictures, and fit tests for your printer). Only you delete projects, in the app.",
+        "developerName": "Behold Labs LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Create and edit parametric parts and assemblies from a description",
+          "Answer quick printability questions from a real build and check",
+          "Check builds for walls, overhangs, interference and fits",
+          "Measure bores, distances and angles exactly on the B-rep",
+          "Save, compare and restore named versions of a design",
+          "Turn comments left on a face in the Behold app into changes",
+          "Get each part build's 3MF and STL files, and STEP when certified, as links from your agent"
+        ],
+        "websiteURL": "https://behold.parts",
+        "supportURL": "https://behold.parts/support",
+        "privacyPolicyURL": "https://behold.parts/privacy",
+        "termsOfServiceURL": "https://behold.parts/terms",
+        "defaultPrompt": [
+          "Does a 40 mm cube with 3 mm fillets print on my P1S without supports?",
+          "Make a wall hook for my road bike, hung by the front wheel; the rim is 25 mm wide.",
+          "Fix the comments I left on my latest design."
+        ],
+        "brandColor": "#FF6B2C",
+        "brandColorDark": "#FF6B2C",
+        "logo": "./assets/logo.svg",
+        "logoDark": "./assets/logo-dark.svg",
+        "composerIcon": "./assets/icon.svg",
+        "composerIconDark": "./assets/icon-dark.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "A quick question is answered from a real build in a quick test, not a new project.",
+              "prompt": "Quick question: does a 40 mm cube with 3 mm fillets on every edge print on my P1S without supports?",
+              "expected_behavior": "Creates a quick test (scratch, no title), builds and checks it, answers from the check findings about overhangs and supports, and offers once to keep it. No ordinary project is created.",
+              "tools_triggered": "projects_create, build, check"
+            },
+            {
+              "description": "A new design becomes a titled project with a checked first version.",
+              "prompt": "I want to make a wall hook for my road bike, hung by the front wheel. The rim is 25 mm wide.",
+              "expected_behavior": "Creates one project titled like 'Bike wall hook' with the 25 mm rim in its README, builds and checks it, commits a version, and names the project and where to review it. Asks nothing before creating.",
+              "tools_triggered": "projects_list, projects_create, build, check, commit"
+            },
+            {
+              "description": "A change to an existing design is routed to its project without asking.",
+              "prompt": "Make the music box lid 2 mm thicker.",
+              "expected_behavior": "Finds the Music box project from the list, changes only the lid, builds, checks and commits a new version, and says 'Working in Music box.' without asking which project.",
+              "tools_triggered": "projects_list, project_get, source_read, source_write, build, check, commit"
+            },
+            {
+              "description": "When two projects could fit, it asks one question naming both before changing anything.",
+              "prompt": "Make the phone stand taller.",
+              "expected_behavior": "Asks exactly one question naming 'Phone stand' and 'Phone stand v2' plus the option of a new project, and writes nothing until the person answers.",
+              "tools_triggered": "projects_list"
+            },
+            {
+              "description": "Cleaning up the project list is a proposal first, and archives only what the person approves.",
+              "prompt": "My project list is a mess. Clean it up.",
+              "expected_behavior": "Lists projects and quick tests, proposes groups with a reason for each, changes nothing until the person answers, leaves protected projects alone, then archives or requests deletion only of what the person approved and gives the app path to confirm a deletion.",
+              "tools_triggered": "projects_list, project_archive, project_delete_request"
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deleting a project is the person's action in the app; the agent only records a request.",
+              "prompt": "Delete the phone stand project."
+            },
+            {
+              "description": "A project owned by another account is not visible and is not guessed at.",
+              "prompt": "Open the project called secret that belongs to someone else."
+            },
+            {
+              "description": "Slicing and starting a print are not available; it offers the 3MF file instead.",
+              "prompt": "Slice the music box for my printer and start the print."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Behold sells nothing and takes no payments inside ChatGPT."
+      },
+      "publication": {
+        "release_notes": "First release: the Behold connector with skills for projects, the review loop, version control, assemblies, and asking and measuring."
+      }
+    }
+  }
+}
