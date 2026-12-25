@@ -16,13 +16,15 @@ A build that succeeds is not a design that is right. Every change ends with this
 
 ## 2. Edit and build
 
+Before you write the part, work out from the request what it should come to: its size, how many bodies, its volume and how many faces. Write those numbers down. After it builds, compare them with the reply's `bodies` (a row for each body, with `bounding_box_mm`, `volume_mm3` and `faces`), and find out why when one differs, before you look at the picture. Where the request gives no size, pick sizes that all differ clearly, and say which you picked.
+
 - `source_write {slug, source, expected_revision}`. On `revision_conflict`, read again and reconcile the other change; don't just retry with the new token.
 - `build {slug, params?, profile?}`. Fix every source, feature and query error and build again. The reply has the build id, regeneration hash, geometry fidelity, compact body metrics, grouped findings, artifact links (3MF, STL, GLB, STEP when available) and a six-view image. `detail: true` adds the full metrics and face index.
 - A parameter slider in the app is a local preview. When the person likes a value, turn it into a source change and build again.
 
 ## 3. Check
 
-`check {slug, build}`. Compare the volume and bounding box with the intent. Clear every error and say what each warning means. Sampled wall checks and images don't certify minimum walls everywhere, and for assemblies a sampled motion that finds nothing is "unmeasured", not "clear". Say so plainly.
+`check {slug, build}`. Clear every error and say what each warning means. Sampled wall checks and images don't certify minimum walls everywhere, and for assemblies a sampled motion that finds nothing is "unmeasured", not "clear". Say so plainly.
 
 ## 4. Look
 
