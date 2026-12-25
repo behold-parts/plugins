@@ -23,7 +23,7 @@ Adding to a design (a lid, a base plate, a second part, a clip that snaps onto i
 
 ## Create a project
 
-`projects_create {slug, title, readme, format: "ts", source}`. The title is short and in the person's words ("Bike wall hook"); the slug is a short lowercase form of it (`bike-wall-hook`). The README's first line says what the design is for, with the measurements the person gave (a 25 mm rim, the printer); it is set when the project is made. Call `schema` before writing source for the first time in a conversation.
+`projects_create {slug, title, readme, format: "ts", source}`. The title is short and in the person's words ("Bike wall hook"); the slug is a short lowercase form of it (`bike-wall-hook`). The README's first line says what the design is for, with the measurements the person gave (a 25 mm rim, the printer); give it when the project is made. When it isn't ready, create without it: the reply's `readme_hint` says to write `README.md` with `files_write` once it is. Call `schema` before writing source for the first time in a conversation, and work out the part's numbers before you write it (the `review-loop` skill, 2).
 
 The server compares the title and README with the person's projects and those shared with them. When something looks alike it refuses with `similar_projects` (up to three, each with a `why`) and creates nothing. Then ask once, naming each by title ("You have two phone stands; use one, or start a new one?"). Create only on the person's word, and retry with `distinct_from` naming every candidate. If you already saw likely duplicates in `projects_list`, asking before the first create is just as right.
 
@@ -35,9 +35,8 @@ A project is one tree of files with one `revision` token (`files_list`, `source_
 
 ## Quick tests
 
-- Quick tests are named `test-<word>-<word>` by the server. They stay out of `projects_list` (list them with `state: "scratch"`) and out of the project limit, and they can't be shared or deployed.
-- One is removed 14 days after its last change unless kept. Each card shows `expires`.
-- At most 20 live at once. A 21st is refused with `scratch_limit`, naming the oldest: offer the person keep or discard for it; nothing is removed early.
+- Quick tests are named `test-<word>-<word>` by the server. They stay out of `projects_list` (list them with `state: "scratch"`), and they can't be shared or deployed.
+- One is removed 14 days after its last change unless kept. Each card shows `expires`. There is no limit on how many an account holds.
 - To keep one, `project_update {slug, keep: true, title}`. Keeping meets the same duplicate check as creating.
 - Keep working in the same quick test for follow-ups in one conversation ("make it 50 mm") instead of making another.
 - Trying an alternative while keeping the original ("try a living-hinge lid, but keep the current lid") is a quick test holding a copy of the source, compared with the original afterwards. It is not a change to the project.
@@ -48,7 +47,7 @@ A project is one tree of files with one `revision` token (`files_list`, `source_
 
 ## Rename
 
-`project_update {slug, title}` changes the title; the slug stays. The intent is `README.md`: change it with `files_write`. Restoring a version brings back that version's files.
+`project_update {slug, title}` changes the title; the slug stays. The intent is `README.md`: change it with `files_write`. Restoring a version brings back that version's files; one saved without a README leaves the project's README as it is now.
 
 ## Tidy up
 

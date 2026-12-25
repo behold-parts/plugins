@@ -30,7 +30,7 @@ If source is already dirty when you arrive, preserve it. Build/check and offer o
 
 ## Restore and try alternatives
 
-For “go back to that version,” inspect the selected revision and diff it against the current head, then call `revision_restore` with current source/head tokens and a reason. Restore appends history and copies exact source/intent; it is safer than retyping remembered code. Its old build/check/thumbnail are historical evidence. Rebuild with the returned saved parameter/profile recipe, recheck and review before a new deployment. Never deploy the old build as proof of the restored working source.
+For “go back to that version,” inspect the selected revision and diff it against the current head, then call `revision_restore` with current source/head tokens and a reason. Restore appends history and copies that version's exact files; it is safer than retyping remembered code. A version saved without a README leaves the project's current one in place, and the reply's `readme_kept` says so. Its old build/check/thumbnail are historical evidence. Rebuild with the returned saved parameter/profile recipe, recheck and review before a new deployment. Never deploy the old build as proof of the restored working source.
 
 For “try another approach,” call `project_fork` from the chosen named revision into a new slug in your own workspace, with `expected_absent:true` and a message. If the desired working source is uncommitted, checkpoint it first when possible and appropriate. A fork carries source lineage, not grants, feedback or deployment approval. State which project you are editing. No automatic merge back is supported; do not imply that changing the fork changes the original.
 

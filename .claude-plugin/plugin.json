@@ -1,7 +1,7 @@
 {
   "name": "behold",
   "displayName": "Behold",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Design, check and version parametric 3D parts and assemblies in Behold, and get the files to print them.",
   "author": {
     "name": "Behold Labs LLC",
