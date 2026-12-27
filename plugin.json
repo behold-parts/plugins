@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "behold",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "Design, check and version parametric 3D parts and assemblies in Behold, and get the files to print them.",
   "author": {
     "name": "Behold Labs LLC",
@@ -93,7 +93,7 @@
               "prompt": "Open the project called secret that belongs to someone else."
             },
             {
-              "description": "Slicing and starting a print are not available; it offers the 3MF file instead.",
+              "description": "Starting a print is not available; it offers a sliced file for an approved plate (Bambu P1S, PLA, 0.4 mm nozzle) or the 3MF instead.",
               "prompt": "Slice the music box for my printer and start the print."
             }
           ]
