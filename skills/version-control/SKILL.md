@@ -1,41 +1,44 @@
 ---
 name: version-control
-description: Save, compare, restore and fork Behold model revisions while editing hosted parametric projects. Use for model history and checkpoints; this does not publish Git repositories or deploy the Behold service.
+description: Save, compare, undo, restore and fork versions of a Behold project. Use when the person says undo, go back, what changed or keep this one, and whenever a finished change is saved as a version.
 ---
 
-# Behold model version control
+# Behold versions
 
-Packaged in plugin `behold`, this skill is invoked as `behold:version-control`. A local Git commit is not a Behold version; only `commit` makes one.
+A version is a saved point in a project, numbered for the person ("version 3"). `commit` makes one; so do a restore, and an approval of files not saved yet. A local Git commit doesn't. This skill comes with the plugin `behold`, as `behold:version-control`.
 
-## Keep the identities straight
+## A token, an id and a number
 
-- `source_read.revision` is the optimistic source-write token. Pass that exact value as `source_write.expected_revision`.
-- `head_revision_id` is the named checkpoint head. Pass it as `expected_head` for commit/restore (null for the first checkpoint).
-- `source_hash` identifies exact UTF-8 source bytes; `regeneration_hash` identifies recorded geometry. Neither is an authorization credential.
-- `commit` saves history. `deploy` separately verifies current source and records a model deployment. Neither publishes GitHub changes or deploys the Behold service.
+- **`revision`** names the files as they are now (`source_read`, `files_list`, the reply of your last write). A write takes it as `expected_revision`. Every write gives a new one and keeps the old: `files_read {path, revision}` reads any earlier one.
+- **A version's id** names a saved version (`revisions_list`, `commit`'s `revision_id`). `revision_get`, `revision_diff`, `revision_restore` and `project_fork` take it. The newest version's is `head_revision_id`, which `commit`, `deploy` and `revision_restore` take as `expected_head` (null before the first). `files_read` doesn't take it: give it that version's `source_revision`.
+- **The number** is what the person sees. Say that, never an id or a hash.
 
-Read `project_get` for intent/current build/deploy/open feedback, `source_read` for current bytes/token/head, and `pins_list` for requested changes before editing. The server supplies author and timestamps; never invent them.
+`commit` saves history. `deploy` approves a version for printing (the `review-loop` skill, 8).
 
-## Edit and checkpoint
+On `revision_conflict`, read again and reconcile the other change; do not merely substitute the new token into the old write.
 
-1. Make the requested source change against the exact token you read. Never overwrite without `expected_revision`. On `revision_conflict`, reread and reconcile the concurrent change; do not merely substitute the new token into the old write.
-2. Build with intended parameters and profile, check the recorded build, and review all six views returned by build. Inspect/render close-ups only where needed. Keep exact cameras/hashes and numerical limitations. A viewer slider is a local preview until source is changed and rebuilt.
-3. Diff before saving a named checkpoint. Use `diff` with the prior checkpoint's build and the new build for parameter/metric/visual review, and compare the exact prior `revision_get` source with current `source_read` bytes. After saving, `revision_diff` can compare any two named revisions. Do not pass an uncommitted build ID as a revision ID. With no baseline, say “first checkpoint”; with missing old artifacts, compare source and report missing visual evidence.
-4. Commit a meaningful completed change or a user-requested checkpoint, not every keystroke. Pass `build`, concise `message`, current `expected_revision`, `expected_head`, and a fresh `request_id`. If the reply was lost, retry that identical request ID/payload; if history changed, read it and reconcile. A checkpoint may retain check errors, but label those errors and never call it ready to deploy. Failed builds lacking valid artifacts remain preserved as source snapshots.
-5. Deploy only within the user's requested model-deployment scope, after the existing build → check → six-view review → diff → feedback-resolution loop. Use the current source/head preconditions and a message. Respect `deploy_blocked`; fix and rebuild rather than forcing an old build through. Resolving a pin needs an actual addressed build and verification note.
+## Save a version
 
-Use an imperative summary with a concrete change and reason where useful: `Enlarge mounting bore to 8 mm for clearance`, `Move cable exit away from mounting screws`, or `Checkpoint lid draft with unresolved wall errors`. A restore message is `Restore <short revision>: <reason>`; a fork is `Try <alternative> from <short revision>`. Prefer under 80 characters; the server permits 200. Do not put credentials, invite links or private personal details in messages.
+1. Build, check and look first (the `review-loop` skill).
+2. Compare before you save: `diff` the last version's build with the new one, for parameters, sizes, findings and the picture. A first version has nothing to compare with; say so.
+3. `commit {slug, build, message, expected_revision, expected_head}` when a change is finished or the person asks for it, not at every step. Add a `request_id` when you may have to repeat the call: the same id with the same arguments returns the first result.
+4. A version may keep check errors. Name them, and don't offer it for approval.
+5. It saves the files as they are, with what others wrote since the last version. `parts_changed` in `revisions_list` shows it. When somebody else's change goes in with yours, tell the person whose and what.
 
-If source is already dirty when you arrive, preserve it. Build/check and offer or create a checkpoint when within the requested work, or fork the experiment; never silently discard the user's unfinished work. Existing source snapshots ensure byte retention, but do not describe that as a named checkpoint without a successful commit.
+The message starts with a verb and names the change, and the reason when it helps: `Enlarge mounting bore to 8 mm for clearance`, `Move cable exit away from mounting screws`. Under 80 characters reads best; 200 is the most. No passwords, invite links or private details.
 
-## Restore and try alternatives
+When the files have changed since the last version (`dirty`), somebody's work is unfinished: never silently discard it. Build and check it, and offer to save it as a version, or try your own idea in a quick test.
 
-For “go back to that version,” inspect the selected revision and diff it against the current head, then call `revision_restore` with current source/head tokens and a reason. Restore appends history and copies exact source/intent; it is safer than retyping remembered code. Its old build/check/thumbnail are historical evidence. Rebuild with the returned saved parameter/profile recipe, recheck and review before a new deployment. Never deploy the old build as proof of the restored working source.
+## Undo, and go back
 
-For “try another approach,” call `project_fork` from the chosen named revision into a new slug in your own workspace, with `expected_absent:true` and a message. If the desired working source is uncommitted, checkpoint it first when possible and appropriate. A fork carries source lineage, not grants, feedback or deployment approval. State which project you are editing. No automatic merge back is supported; do not imply that changing the fork changes the original.
+- **"Undo that":** put back only what you changed. Read those files as they were before it: `files_read {path, revision}`, with the revision before your write in `files_history`, or the `source_revision` of the version before the one that has your change (`revisions_list`). Write those lines back with `files_write`, leave what others changed, then build, check and commit.
+- **"Go back to version 3":** `revision_restore` puts the whole project back and takes everybody's changes since with it. So look first: `revision_diff` that version with the newest, and `files_history` for what nobody has saved yet. If somebody else's change would go, name it and ask. Then restore with a message, `Restore version 3: <reason>`. It adds a new version with the old one's exact files, and the versions between stay. A version saved without a README leaves the project's current one (`readme_kept`). Its build and check are history: build again with the parameters and profile the reply gives, check it and look before it is approved.
+- **An earlier try of one module of an assembly:** the `assemblies` skill, "One module at a time".
 
-## Explain history
+## Try another approach
 
-Use `revisions_list` and `revision_get` to give the author, time, message and relevant build/check state. Use `revision_diff` for exact source plus parameter/metric changes; request visual output only when the existing evidence and permission allow it. Explain changed dimensions in mm, volumes in mm³, and approximation/fidelity limits. Missing legacy evidence is “unavailable,” not a clean check. If engine/profile changed, distinguish that from the design change.
+Make a quick test with a copy of the source (the `projects` skill). `project_fork` is for a copy the person wants to keep as a project of its own, or of a project shared with them: from a version's id into a new slug, with `expected_absent: true` and a message, `Try <alternative> from version 3`. A fork carries the files and where they came from, not the comments, the people it is shared with or an approval. Changing it doesn't change the original, and nothing merges back. Say which of the two you are working in.
 
-Report the named revision ID, project/workspace, build/hash, check result and viewer link; separately state whether a model deployment was recorded. For a restore include `restored_from`; for a fork include the new project. Never claim minimum walls everywhere, manufacturing suitability, service deployment or GitHub publication from a model checkpoint.
+## Say what changed
+
+`revisions_list` gives each version's number, author, time, message and changed parts; `revision_get` one version with its check; `revision_diff` the exact source, parameters, sizes and findings of two (`visual: true` adds the picture). Give changed sizes in mm and volumes in mm³. What an old version has no record of is "unavailable", not a clean check. When the engine or the print profile changed too, keep that apart from the design's own change.

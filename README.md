@@ -6,9 +6,9 @@ This is the Behold plugin, one folder for Claude, Claude Code, ChatGPT and Codex
 
 | Skill | What it covers |
 |---|---|
-| `behold:projects` | Choosing where a change goes: an existing project, a quick test or a new project; titles, keeping quick tests, tidying up |
-| `behold:review-loop` | Build, check, review the six-view sheet, measure, compare, resolve notes, commit; deploy only when asked |
-| `behold:version-control` | Named versions: commit, compare, restore and fork |
+| `behold:projects` | Choosing where a change goes: an existing project, a quick test or a new project; titles, keeping quick tests, tidying up, and how you send a design to somebody |
+| `behold:review-loop` | Build, check for your printer's bed, review the six-view sheet, measure, compare, resolve comments, save a version; approve one and get its print files only when you ask |
+| `behold:version-control` | Versions: save, compare, undo, go back and fork |
 | `behold:ask-and-measure` | Asking one question at a time with pictures of real builds, reading what the person already said, and fit tests whose answer every later design uses |
 | `behold:assemblies` | Parts placed with joints and fits, interference and clearance checks, and the build guide |
 
