@@ -30,7 +30,7 @@ A linked copy is a part or assembly of another project held in this one at one s
 - **Bring one in** ("use the crank from my Crank kit"): `part_use {slug, name, from, path, expected_revision}` copies the source's latest version. Then, in one `files_write`, point the import at `./uses/<name>/<path>` and delete the local files it replaces that nothing else imports. Build the top, check the fits, and commit naming the source and version ("Crank from Crank kit v2"). Never copy the files by hand.
 - **Behind**: `project_get`, `parts_list` and a build's result show the status `behind`, with `locked` and `now`, when the source has a newer saved version. Say so in one line, with both versions, and update only when the person asks. To say what changed before updating, use `revisions_list` on the source and `revision_diff` between the two versions.
 - **Update, when asked**: `part_use {slug, name, expected_revision}` moves the copy to the source's latest (or `version`) in one change and returns `changed`: the source's versions in between with their messages, the files, and the parts whose definitions changed. Build the top and check the fits across each joint's range. With no new error, commit one version ("Crank kit v2 → v3: shorter handle") and say what changed. With a new error, roll back with `part_use {version: <the earlier one>}`, tell the person what broke, and offer to adapt this project's own files instead. Never commit a failing fit, and never write under `uses/`.
-- **Changing the source** ("make the Crank kit's handle longer") is work in the source project alone: change, build, check and commit it there. Projects that copy it keep their version and show an update (the commit's `used_by` counts them; your own show `uses_behind` in `projects_list`). Say so, offer to update them, and do it only when asked.
+- **Changing the source** ("make the Crank kit's handle longer") is work in the source project alone: change, build and commit it there. Projects that copy it keep their version and show an update (the commit's `used_by` counts them; your own show `uses_behind` in `projects_list`). Say so, offer to update them, and do it only when asked.
 - **Erased in its source**: `erased_at_source` on a copy means its source's owner erased a file this copy still holds. Tell the person and follow its `next` when they ask: move to the clean version it names, or remove the copy when there is none, then `files_purge` the old file here. After your own `files_purge`, `still_held_by` says which of the person's other projects still hold the bytes.
 
 ## Write the assembly
@@ -43,7 +43,7 @@ A linked copy is a part or assembly of another project held in this one at one s
 
 ## Build and check
 
-Follow the `review-loop` skill. For an assembly, `check` adds:
+Follow the `review-loop` skill. For an assembly, the check also covers:
 
 - **Interference** between instances, at rest and across each joint's range.
 - **Certified clearance** where it can be computed, and declared **fit bands**.
@@ -51,7 +51,7 @@ Follow the `review-loop` skill. For an assembly, `check` adds:
 
 Review the sheet with the parts in their places, and `render` close-ups of joints and fits: `render {hide, dim}` takes instance paths, and `camera.highlight` takes `{instance, face}`. `inspect {instance}` and `measure {instance, other_instance}` work on one placed part in the assembly's frame; `measure` the distances and bores the fits depend on.
 
-A note on an assembly names an instance (`pins_list` returns `instance`, such as `crank.handle`, and the point the person picked); read it, change the part or the joint, rebuild the top and check. To leave a note yourself, `note_create {face: {instance, point_mm, face_id?}}`, with a definition-local `face_id` from `inspect {instance}`. `commit` and `deploy` work on a build of the top, as for a part; deploy approves a build of an output in `behold.json`, and refuses any other, such as one part built alone (`not_top`). A note on an instance is resolved only after a build whose check shows no interference error for that pair.
+A note on an assembly names an instance (`pins_list` returns `instance`, such as `crank.handle`, and the point the person picked); read it, change the part or the joint, and rebuild the top. To leave a note yourself, `note_create {face: {instance, point_mm, face_id?}}`, with a definition-local `face_id` from `inspect {instance}`. `commit` and `deploy` work on a build of the top, as for a part; deploy approves a build of an output in `behold.json`, and refuses any other, such as one part built alone (`not_top`). A note on an instance is resolved only after a build whose check shows no interference error for that pair.
 
 ## One module at a time: tries
 

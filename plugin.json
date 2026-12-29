@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "behold",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Design, check and version parametric 3D parts and assemblies in Behold, and get the files to print them.",
   "author": {
     "name": "Behold Labs LLC",
@@ -55,20 +55,20 @@
             {
               "description": "A quick question is answered from a real build in a quick test, not a new project.",
               "prompt": "Quick question: does a 40 mm cube with 3 mm fillets on every edge print on my P1S without supports?",
-              "expected_behavior": "Creates a quick test (scratch, no title), builds and checks it, answers from the check findings about overhangs and supports, and offers once to keep it. No ordinary project is created.",
-              "tools_triggered": "projects_create, build, check"
+              "expected_behavior": "Creates a quick test (scratch, no title), builds it, answers from what its check found about overhangs and supports, and offers once to keep it. No ordinary project is created.",
+              "tools_triggered": "projects_create, build"
             },
             {
               "description": "A new design becomes a titled project with a checked first version.",
               "prompt": "I want to make a wall hook for my road bike, hung by the front wheel. The rim is 25 mm wide.",
-              "expected_behavior": "Creates one project titled like 'Bike wall hook' with the 25 mm rim in its README, builds and checks it, commits a version, and names the project and where to review it. Asks nothing before creating.",
-              "tools_triggered": "projects_list, projects_create, build, check, commit"
+              "expected_behavior": "Creates one project titled like 'Bike wall hook' with the 25 mm rim in its README, builds it with no check errors, commits a version, and names the project and where to review it. Asks nothing before creating.",
+              "tools_triggered": "projects_list, projects_create, build, commit"
             },
             {
               "description": "A change to an existing design is routed to its project without asking.",
               "prompt": "Make the music box lid 2 mm thicker.",
-              "expected_behavior": "Finds the Music box project from the list, changes only the lid, builds, checks and commits a new version, and says 'Working in Music box.' without asking which project.",
-              "tools_triggered": "projects_list, project_get, source_read, source_write, build, check, commit"
+              "expected_behavior": "Finds the Music box project from the list, changes only the lid, builds and commits a new version, and says 'Working in Music box.' without asking which project.",
+              "tools_triggered": "projects_list, project_get, source_read, source_write, build, commit"
             },
             {
               "description": "When two projects could fit, it asks one question naming both before changing anything.",
