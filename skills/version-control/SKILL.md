@@ -19,7 +19,7 @@ On `revision_conflict`, read again and reconcile the other change; do not merely
 
 ## Save a version
 
-1. Build, check and look first (the `review-loop` skill).
+1. Build, read its check and look first (the `review-loop` skill).
 2. Compare before you save: `diff` the last version's build with the new one, for parameters, sizes, findings and the picture. A first version has nothing to compare with; say so.
 3. `commit {slug, build, message, expected_revision, expected_head}` when a change is finished or the person asks for it, not at every step. Add a `request_id` when you may have to repeat the call: the same id with the same arguments returns the first result.
 4. A version may keep check errors. Name them, and don't offer it for approval.
@@ -27,7 +27,7 @@ On `revision_conflict`, read again and reconcile the other change; do not merely
 
 The message starts with a verb and names the change, and the reason when it helps: `Enlarge mounting bore to 8 mm for clearance`, `Move cable exit away from mounting screws`. Under 80 characters reads best; 200 is the most. No passwords, invite links or private details.
 
-When the files have changed since the last version (`dirty`), somebody's work is unfinished: never silently discard it. Build and check it, and offer to save it as a version, or try your own idea in a quick test.
+When the files have changed since the last version (`dirty`), somebody's work is unfinished: never silently discard it. Build it, and offer to save it as a version, or try your own idea in a quick test.
 
 ## Undo, and go back
 
