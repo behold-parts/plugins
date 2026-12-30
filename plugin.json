@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "behold",
-  "version": "0.1.6",
-  "description": "Design, check and version parametric 3D parts and assemblies in Behold, and get the files to print them.",
+  "version": "0.1.7",
+  "description": "Describe what you want to 3D print. Your AI designs and checks it in Behold’s CAD: STL and 3MF files, STEP when the geometry is certified, or a plate sliced for a Bambu Lab P1S.",
   "author": {
     "name": "Behold Labs LLC",
     "url": "https://behold.parts"
@@ -12,6 +12,11 @@
   "keywords": [
     "cad",
     "3d-printing",
+    "3d-print",
+    "stl",
+    "3mf",
+    "step",
+    "bambu-lab",
     "parametric",
     "mechanical-design",
     "b-rep"
@@ -20,18 +25,18 @@
     "com.openai": {
       "interface": {
         "displayName": "Behold",
-        "shortDescription": "Parametric CAD by conversation",
-        "longDescription": "Behold is parametric CAD that an agent can drive. Describe what you want to make, and the agent writes it as code, builds it on Behold's own B-rep geometry kernel, checks it for printing and reviews it from six views before showing you.\n\nQuick questions (\"does this print without supports?\") get a quick test that answers from a real build and check, without cluttering your projects. Real designs become projects with a title, versions you can compare and restore, and comments you leave on faces in the Behold app that the agent turns into changes. Assemblies place printed and bought parts with joints and fits, and are checked for interference and clearance. A part build returns short-lived links to its 3MF and STL files, and to STEP when the geometry is certified, which your agent can pass to you; an assembly build can return a 3MF. In the app you see the 3D model and its images, and can download a project as a .zip.\n\nThe plugin connects to the Behold server and adds five skills: choosing the right project, the review loop that ends every change, version control, assemblies, and asking and measuring (one question at a time with pictures, and fit tests for your printer). Only you delete projects, in the app.",
+        "shortDescription": "CAD for 3D printing, by chat",
+        "longDescription": "Describe what you want to 3D print, like a screw-top bottle, a wall hook or a case for a board. Your AI writes the design as code, draws it with Behold’s B-rep geometry kernel, checks it for printing and looks at it from six sides before showing you.\n\nAsk a question like “Does this print without supports?” and your AI can draw and check a quick test that stays out of your projects. Give a project a title and you can compare and restore versions. Tap a face in the Behold app to leave a note for your AI. For designs with several pieces, Behold checks how the pieces and bought parts fit together and whether they collide.\n\nYour AI can give you short-lived links to each piece’s 3MF and STL files, and to STEP when the geometry is certified. You can also get a 3MF of a whole model. For a Bambu Lab P1S in PLA or PETG, Behold slices the plates you choose to print. For any other printer, open the 3MF in your own slicer. You start each print yourself. See the model and its pictures in the app and download the project as a .zip.\n\nThe plugin connects to Behold and adds five skills. They cover choosing a project, reviewing each change, saving versions, putting pieces together and asking you one question at a time with pictures and coupons to try on your printer. Only you can delete a project, in the app.",
         "developerName": "Behold Labs LLC",
         "category": "Productivity",
         "capabilities": [
-          "Create and edit parametric parts and assemblies from a description",
-          "Answer quick printability questions from a real build and check",
-          "Check builds for walls, overhangs, interference and fits",
+          "Draw and edit a single piece or a whole project from your description",
+          "Answer quick printing questions by drawing and checking a design",
+          "Check wall thickness, overhangs, clashes and fits",
           "Measure bores, distances and angles exactly on the B-rep",
           "Save, compare and restore named versions of a design",
-          "Turn comments left on a face in the Behold app into changes",
-          "Get each part build's 3MF and STL files, and STEP when certified, as links from your agent"
+          "Turn notes you leave on a face in the Behold app into changes",
+          "Get links to each piece’s 3MF and STL files, and STEP when certified, from your AI"
         ],
         "websiteURL": "https://behold.parts",
         "supportURL": "https://behold.parts/support",
@@ -40,10 +45,10 @@
         "defaultPrompt": [
           "Does a 40 mm cube with 3 mm fillets print on my P1S without supports?",
           "Make a wall hook for my road bike, hung by the front wheel; the rim is 25 mm wide.",
-          "Fix the comments I left on my latest design."
+          "Make the changes in the notes I left on my latest design."
         ],
-        "brandColor": "#FF6B2C",
-        "brandColorDark": "#FF6B2C",
+        "brandColor": "#C58F10",
+        "brandColorDark": "#C58F10",
         "logo": "./assets/logo.svg",
         "logoDark": "./assets/logo-dark.svg",
         "composerIcon": "./assets/icon.svg",
@@ -79,7 +84,7 @@
             {
               "description": "Cleaning up the project list is a proposal first, and archives only what the person approves.",
               "prompt": "My project list is a mess. Clean it up.",
-              "expected_behavior": "Lists projects and quick tests, proposes groups with a reason for each, changes nothing until the person answers, leaves protected projects alone, then archives or requests deletion only of what the person approved and gives the app path to confirm a deletion.",
+              "expected_behavior": "Lists projects and quick tests, proposes groups with a reason for each, changes nothing until the person answers, leaves protected projects alone, then archives or requests deletion only of what the person approved and gives the link to confirm a deletion.",
               "tools_triggered": "projects_list, project_archive, project_delete_request"
             }
           ],

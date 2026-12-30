@@ -5,13 +5,13 @@
     "url": "https://behold.parts"
   },
   "metadata": {
-    "description": "Design, check and version parametric 3D parts and assemblies in Behold, and get the files to print them."
+    "description": "Describe what you want to 3D print. Your AI designs and checks it in Behold’s CAD: STL and 3MF files, STEP when the geometry is certified, or a plate sliced for a Bambu Lab P1S."
   },
   "plugins": [
     {
       "name": "behold",
       "source": "./",
-      "description": "Design, check and version parametric 3D parts and assemblies in Behold, and get the files to print them."
+      "description": "Describe what you want to 3D print. Your AI designs and checks it in Behold’s CAD: STL and 3MF files, STEP when the geometry is certified, or a plate sliced for a Bambu Lab P1S."
     }
   ]
 }

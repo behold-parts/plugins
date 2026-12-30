@@ -1,13 +1,13 @@
 # Behold plugins
 
-Behold is parametric CAD that an agent can drive. Describe what you want to make, and the agent writes it as code, builds it on Behold's own B-rep geometry kernel, checks it for printing and reviews it from six views. You review designs, leave comments on faces and confirm deletions in the Behold app at https://app.behold.parts.
+Behold is parametric CAD that an agent can drive. Describe what you want to make, and the agent writes it as code, builds it on Behold's own B-rep geometry kernel, checks it for printing and reviews it from six views. You review designs, leave notes on faces and confirm deletions in the Behold app at https://app.behold.parts.
 
 This is the Behold plugin, one folder for Claude, Claude Code, ChatGPT and Codex. It connects to the Behold server and adds five skills:
 
 | Skill | What it covers |
 |---|---|
 | `behold:projects` | Choosing where a change goes: an existing project, a quick test or a new project; titles, keeping quick tests, tidying up, and how you send a design to somebody |
-| `behold:review-loop` | Build, check for your printer's bed, review the six-view sheet, measure, compare, resolve comments, save a version; approve one and get its print files only when you ask |
+| `behold:review-loop` | Build, check for your printer's bed, review the six-view sheet, measure, compare, resolve notes, save a version; approve one and get its print files only when you ask |
 | `behold:version-control` | Versions: save, compare, undo, go back and fork |
 | `behold:ask-and-measure` | Asking one question at a time with pictures of real builds, reading what the person already said, and fit tests whose answer every later design uses |
 | `behold:assemblies` | Parts placed with joints and fits, interference and clearance checks, and the build guide |
