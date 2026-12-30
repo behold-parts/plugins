@@ -11,7 +11,7 @@ A version is a saved point in a project, numbered for the person ("version 3"). 
 
 - **`revision`** names the files as they are now (`source_read`, `files_list`, the reply of your last write). A write takes it as `expected_revision`. Every write gives a new one and keeps the old: `files_read {path, revision}` reads any earlier one.
 - **A version's id** names a saved version (`revisions_list`, `commit`'s `revision_id`). `revision_get`, `revision_diff`, `revision_restore` and `project_fork` take it. The newest version's is `head_revision_id`, which `commit`, `deploy` and `revision_restore` take as `expected_head` (null before the first). `files_read` doesn't take it: give it that version's `source_revision`.
-- **The number** is what the person sees. Say that, never an id or a hash.
+- **The number** is what the person sees.
 
 `commit` saves history. `deploy` approves a version for printing (the `review-loop` skill, 8).
 
@@ -21,7 +21,7 @@ On `revision_conflict`, read again and reconcile the other change; do not merely
 
 1. Build, read its check and look first (the `review-loop` skill).
 2. Compare before you save: `diff` the last version's build with the new one, for parameters, sizes, findings and the picture. A first version has nothing to compare with; say so.
-3. `commit {slug, build, message, expected_revision, expected_head}` when a change is finished or the person asks for it, not at every step. Add a `request_id` when you may have to repeat the call: the same id with the same arguments returns the first result.
+3. `commit {slug, build, message, expected_revision, expected_head}` when a change is finished or the person asks for it. Add a `request_id` when you may have to repeat the call: the same id with the same arguments returns the first result.
 4. A version may keep check errors. Name them, and don't offer it for approval.
 5. It saves the files as they are, with what others wrote since the last version. `parts_changed` in `revisions_list` shows it. When somebody else's change goes in with yours, tell the person whose and what.
 
