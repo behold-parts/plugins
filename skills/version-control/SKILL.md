@@ -37,7 +37,7 @@ When the files have changed since the last version (`dirty`), somebody's work is
 
 ## Try another approach
 
-Make a quick test with a copy of the source (the `projects` skill). `project_fork` is for a copy the person wants to keep as a project of its own, or of a project shared with them: from a version's id into a new slug, with `expected_absent: true` and a message, `Try <alternative> from version 3`. A fork carries the files and where they came from, not the comments, the people it is shared with or an approval. Changing it doesn't change the original, and nothing merges back. Say which of the two you are working in.
+Make a quick test with a copy of the source (the `projects` skill). `project_fork` is for a copy the person wants to keep as a project of its own, or of a project shared with them: from a version's id into a new slug, with `expected_absent: true` and a message, `Try <alternative> from version 3`. A fork carries the files and where they came from, not the notes, the people it is shared with or an approval. Changing it doesn't change the original, and nothing merges back. Say which of the two you are working in.
 
 ## Say what changed
 

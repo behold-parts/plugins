@@ -1,7 +1,7 @@
 {
   "name": "behold",
   "displayName": "Behold",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Describe what you want to 3D print. Your AI designs and checks it in Behold’s CAD: STL and 3MF files, STEP when the geometry is certified, or a plate sliced for a Bambu Lab P1S.",
   "author": {
     "name": "Behold Labs LLC",
